@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Accessible Dog Photo Gallery</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            text-align: center;
+        }
+
+        header {
+            padding: 30px;
+            color: white;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 36px;
+        }
+
+        h2 {
+            font-weight: 300;
+        }
+
+        #gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        figure {
+            background: white;
+            margin: 20px;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: 0.3s;
+            width: 260px;
+        }
+
+        figure:hover {
+            transform: translateY(-8px);
+        }
+
+        img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 4px solid #ddd;
+            transition: 0.3s;
+        }
+
+        img:focus,
+        img:hover {
+            border: 4px solid #4A90E2;
+            outline: none;
+        }
+
+        figcaption {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        footer {
+            padding: 20px;
+            color: white;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body onload="initializeGallery()">
+
+<header>
+    <h1>🐶 Interactive Dog Photo Gallery</h1>
+    <h2>Accessible Web Design Project</h2>
+</header>
+
+<div id="gallery">
+
+    <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/Dog_Breeds.jpg"
+             alt="Different dog breeds sitting together"
+             onmouseover="highlight(this)"
+             onmouseleave="removeHighlight(this)"
+             onfocus="highlight(this)"
+             onblur="removeHighlight(this)">
+        <figcaption>Dog Breeds</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://hoanghamobile.com/tin-tuc/wp-content/uploads/2024/04/anh-con-cho-1.jpg"
+             alt="Cute puppy looking at camera"
+             onmouseover="highlight(this)"
+             onmouseleave="removeHighlight(this)"
+             onfocus="highlight(this)"
+             onblur="removeHighlight(this)">
+        <figcaption>Cute Puppy</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://cdnmedia.baotintuc.vn/2015/05/04/15/57/anhm5.jpg"
+             alt="Police dog during training"
+             onmouseover="highlight(this)"
+             onmouseleave="removeHighlight(this)"
+             onfocus="highlight(this)"
+             onblur="removeHighlight(this)">
+        <figcaption>Police Dog</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://i.pinimg.com/736x/72/c2/cb/72c2cb9433178f6deab0bc9ea5abfea9.jpg"
+             alt="Golden retriever smiling outdoors"
+             onmouseover="highlight(this)"
+             onmouseleave="removeHighlight(this)"
+             onfocus="highlight(this)"
+             onblur="removeHighlight(this)">
+        <figcaption>Golden Retriever</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/85/Dog_%28128484081%29.jpeg"
+             alt="White dog running on grass"
+             onmouseover="highlight(this)"
+             onmouseleave="removeHighlight(this)"
+             onfocus="highlight(this)"
+             onblur="removeHighlight(this)">
+        <figcaption>Running Dog</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://marketplace.canva.com/9P1Nk/MAG4EA9P1Nk/1/tl/canva-young-woman-and-cute-corgi-dog-with-soft-slippers-sitting-on-carpet-at-home-MAG4EA9P1Nk.jpg"
+             alt="Woman sitting at home with corgi dog"
+             onmouseover="highlight(this)"
+             onmouseleave="removeHighlight(this)"
+             onfocus="highlight(this)"
+             onblur="removeHighlight(this)">
+        <figcaption>Woman and Corgi</figcaption>
+    </figure>
+
+</div>
+
+<footer>
+    © 2026 Interactive Gallery Project | Accessibility Focused
+</footer>
+
+<script>
+function highlight(element) {
+    console.log("Image focused or hovered");
+    element.style.border = "4px solid #FF6B6B";
+}
+
+function removeHighlight(element) {
+    console.log("Image lost focus or mouse left");
+    element.style.border = "4px solid #ddd";
+}
+
+function initializeGallery() {
+    console.log("Page loaded successfully");
+
+    let images = document.querySelectorAll("img");
+
+    for (let i = 0; i < images.length; i++) {
+        images[i].setAttribute("tabindex", "0");
+    }
+}
+</script>
+
+</body>
+</html>
